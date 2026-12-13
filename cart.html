@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cart — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js"></script>
+</head>
+<body>
+  <main class="page flow-page">
+    <header>
+      <div class="hero"><h1 class="wordmark">VYNTRO</h1></div>
+      <nav class="topbar" aria-label="Account">
+        <a href="index.html">Home</a>
+        <a href="shop.html?cat=all">Shop</a>
+        <a class="only-guest" href="login.html">Login</a>
+        <a class="only-member" href="purchase-history.html">My Account</a>
+        <a href="cart.html">My Cart</a>
+        <a class="only-member" href="login.html" data-logout>Logout</a>
+      </nav>
+    </header>
+    <div class="content">
+      <div class="cart-layout">
+        <section aria-labelledby="your-cart">
+          <h2 class="h-section" id="your-cart">Your Cart</h2>
+          <article class="cart-item" data-price="10">
+            <img src="assets/product.webp" alt="">
+            <div>
+              <p class="title">Product Title</p>
+              <p class="qty">Qty: 1</p>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                  <output aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="remove-btn" aria-label="Remove item"><img src="assets/delete.png" alt=""></button>
+              </div>
+            </div>
+            <p class="line-price">$10</p>
+          </article>
+          <article class="cart-item" data-price="20">
+            <img src="assets/product.webp" alt="">
+            <div>
+              <p class="title">Product Title</p>
+              <p class="qty">Qty: 1</p>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                  <output aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="remove-btn" aria-label="Remove item"><img src="assets/delete.png" alt=""></button>
+              </div>
+            </div>
+            <p class="line-price">$20</p>
+          </article>
+          <article class="cart-item" data-price="30">
+            <img src="assets/product.webp" alt="">
+            <div>
+              <p class="title">Product Title</p>
+              <p class="qty">Qty: 1</p>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                  <output aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="remove-btn" aria-label="Remove item"><img src="assets/delete.png" alt=""></button>
+              </div>
+            </div>
+            <p class="line-price">$30</p>
+          </article>
+          <p class="cart-empty" hidden>Your cart is empty. <a href="shop.html?cat=all">Back to Shop page</a></p>
+        </section>
+
+        <section aria-labelledby="order-summary">
+          <h2 class="h-section" id="order-summary">Order Summary</h2>
+          <dl class="summary-rows">
+            <div><dt>Subtotal</dt><dd data-sum="subtotal">$60</dd></div>
+            <div><dt>Discount Promo</dt><dd data-sum="discount">$0</dd></div>
+            <div><dt>Delivery Fee</dt><dd data-sum="delivery">$10</dd></div>
+            <div><dt>Tax</dt><dd data-sum="tax">$5</dd></div>
+          </dl>
+          <p class="summary-total"><span>Total:</span><span data-sum="total">$75</span></p>
+          <div class="promo">
+            <label for="promo-code">Promo Code</label>
+            <input id="promo-code" type="text" autocomplete="off">
+            <button type="button">Apply</button>
+          </div>
+          <p class="promo-msg" role="status"></p>
+          <a class="checkout-btn" href="checkout.html">Checkout</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="js/cart.js"></script>
+</body>
+</html>

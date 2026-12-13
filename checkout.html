@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js"></script>
+</head>
+<body>
+  <main class="page flow-page">
+    <header>
+      <div class="hero"><h1 class="wordmark">VYNTRO</h1></div>
+      <nav class="topbar" aria-label="Account">
+        <a href="index.html">Home</a>
+        <a href="shop.html?cat=all">Shop</a>
+        <a class="only-guest" href="login.html">Login</a>
+        <a class="only-member" href="purchase-history.html">My Account</a>
+        <a href="cart.html">My Cart</a>
+        <a class="only-member" href="login.html" data-logout>Logout</a>
+      </nav>
+    </header>
+    <form class="content checkout-form" novalidate>
+      <div class="checkout-head">
+        <h2>Checkout</h2>
+        <p class="only-guest">Already have an account? <a href="login.html">Login here</a></p>
+      </div>
+
+      <div class="form-grid cols-2">
+        <div class="field"><label for="first-name">First Name:</label><input id="first-name" autocomplete="given-name"></div>
+        <div class="field"><label for="last-name">Last Name:</label><input id="last-name" autocomplete="family-name"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="street">Street Address:</label><input id="street" autocomplete="address-line1"></div>
+        <div class="field"><label for="apt">Apartment, suite, unit, etc. (optional)</label><input id="apt" autocomplete="address-line2"></div>
+      </div>
+      <div class="form-grid cols-3">
+        <div class="field"><label for="city">City:</label><input id="city" autocomplete="address-level2"></div>
+        <div class="field"><label for="province">Province:</label><input id="province" autocomplete="address-level1"></div>
+        <div class="field"><label for="country">Country:</label><input id="country" autocomplete="country-name"></div>
+        <div class="field"><label for="zip">Zip Code:</label><input id="zip" autocomplete="postal-code"></div>
+        <div class="field"><label for="phone">Phone Number:</label><input id="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="email">Email address:</label><input id="email" type="email" autocomplete="email"></div>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox"> Create an account?</label>
+        <label><input type="checkbox" id="ship-different" aria-controls="ship-panel" aria-expanded="false"> Ship to a different address?</label>
+      </div>
+
+      <!-- Slides open when "Ship to a different address?" is ticked (js/cart.js) -->
+      <section class="ship-panel" id="ship-panel" aria-labelledby="ship-title" inert>
+        <div class="ship-inner">
+          <h2 class="h-section" id="ship-title">Shipping Address</h2>
+          <div class="form-grid cols-2">
+            <div class="field"><label for="ship-first-name">First Name:</label><input id="ship-first-name" autocomplete="shipping given-name"></div>
+            <div class="field"><label for="ship-last-name">Last Name:</label><input id="ship-last-name" autocomplete="shipping family-name"></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="ship-street">Street Address:</label><input id="ship-street" autocomplete="shipping address-line1"></div>
+            <div class="field"><label for="ship-apt">Apartment, suite, unit, etc. (optional)</label><input id="ship-apt" autocomplete="shipping address-line2"></div>
+          </div>
+          <div class="form-grid cols-3">
+            <div class="field"><label for="ship-city">City:</label><input id="ship-city" autocomplete="shipping address-level2"></div>
+            <div class="field"><label for="ship-province">Province:</label><input id="ship-province" autocomplete="shipping address-level1"></div>
+            <div class="field"><label for="ship-country">Country:</label><input id="ship-country" autocomplete="shipping country-name"></div>
+            <div class="field"><label for="ship-zip">Zip Code:</label><input id="ship-zip" autocomplete="shipping postal-code"></div>
+            <div class="field"><label for="ship-phone">Phone Number:</label><input id="ship-phone" type="tel" autocomplete="shipping tel"></div>
+            <div class="field"><label for="ship-email">Email address:</label><input id="ship-email" type="email" autocomplete="shipping email"></div>
+          </div>
+        </div>
+      </section>
+      <div class="field">
+        <label for="notes">Order Notes (optional):</label>
+        <textarea id="notes"></textarea>
+      </div>
+
+      <section class="payment" aria-labelledby="payment-details">
+        <h2 class="h-section" id="payment-details">Payment Details</h2>
+        <div class="field card-field">
+          <label for="card-number">Card Number:</label>
+          <input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+          <img src="assets/cards.png" alt="Accepted cards">
+        </div>
+        <div class="pay-row">
+          <div class="field"><label for="exp">Expiration</label><input id="exp" autocomplete="cc-exp" placeholder="MM/YY"></div>
+          <div class="field"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC"></div>
+          <div class="field"><label for="pay-zip">Zip Code</label><input id="pay-zip" autocomplete="postal-code"></div>
+          <div class="field"><label for="pay-country">Country</label><input id="pay-country" autocomplete="country-name"></div>
+        </div>
+      </section>
+
+      <div class="cart-layout">
+        <section aria-labelledby="your-cart">
+          <h2 class="h-section" id="your-cart">Your Cart</h2>
+          <article class="cart-item" data-price="10">
+            <img src="assets/product.webp" alt="">
+            <div>
+              <p class="title">Product Title</p>
+              <p class="qty">Qty: 1</p>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                  <output aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="remove-btn" aria-label="Remove item"><img src="assets/delete.png" alt=""></button>
+              </div>
+            </div>
+            <p class="line-price">$10</p>
+          </article>
+          <article class="cart-item" data-price="20">
+            <img src="assets/product.webp" alt="">
+            <div>
+              <p class="title">Product Title</p>
+              <p class="qty">Qty: 1</p>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                  <output aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="remove-btn" aria-label="Remove item"><img src="assets/delete.png" alt=""></button>
+              </div>
+            </div>
+            <p class="line-price">$20</p>
+          </article>
+          <article class="cart-item" data-price="30">
+            <img src="assets/product.webp" alt="">
+            <div>
+              <p class="title">Product Title</p>
+              <p class="qty">Qty: 1</p>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                  <output aria-live="polite">1</output>
+                  <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="remove-btn" aria-label="Remove item"><img src="assets/delete.png" alt=""></button>
+              </div>
+            </div>
+            <p class="line-price">$30</p>
+          </article>
+          <p class="cart-empty" hidden>Your cart is empty. <a href="shop.html?cat=all">Back to Shop page</a></p>
+        </section>
+
+        <section aria-labelledby="order-summary">
+          <h2 class="h-section" id="order-summary">Order Summary</h2>
+          <dl class="summary-rows">
+            <div><dt>Subtotal</dt><dd data-sum="subtotal">$60</dd></div>
+            <div><dt>Discount Promo</dt><dd data-sum="discount">$0</dd></div>
+            <div><dt>Delivery Fee</dt><dd data-sum="delivery">$10</dd></div>
+            <div><dt>Tax</dt><dd data-sum="tax">$5</dd></div>
+          </dl>
+          <p class="summary-total"><span>Total:</span><span data-sum="total">$75</span></p>
+          <div class="promo">
+            <label for="promo-code">Promo Code</label>
+            <input id="promo-code" type="text" autocomplete="off">
+            <button type="button">Apply</button>
+          </div>
+          <p class="promo-msg" role="status"></p>
+          <button type="submit" class="checkout-btn">Checkout</button>
+          <p class="form-note" role="status"></p>
+        </section>
+      </div>
+    </form>
+  </main>
+  <script src="js/cart.js"></script>
+</body>
+</html>

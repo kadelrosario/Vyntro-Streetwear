@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Purchase History — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js" data-require-login></script>
+</head>
+<body>
+  <main class="page account-page">
+    <nav class="topbar" aria-label="Account">
+      <a href="index.html">Home</a>
+      <a href="shop.html?cat=all">Shop</a>
+      <a class="only-guest" href="login.html">Login</a>
+      <a class="only-member" href="purchase-history.html">My Account</a>
+      <a href="cart.html">My Cart</a>
+      <a class="only-member" href="login.html" data-logout>Logout</a>
+    </nav>
+
+    <nav class="account-nav" aria-label="My account">
+      <a href="purchase-history.html" aria-current="page">Purchase History</a>
+      <a href="favorites.html">Favorites</a>
+      <a href="my-details.html">My Details</a>
+    </nav>
+
+    <section class="orders" aria-label="Past orders">
+      <article class="order">
+        <p class="date">MM/DD/YY</p>
+        <a class="thumb" href="product.html" aria-label="Order 1 product"><img src="assets/product.webp" alt=""></a>
+        <div class="actions">
+          <a href="#" class="receipt">Download Receipt</a>
+          <a href="#" class="refund">Refund</a>
+        </div>
+      </article>
+      <article class="order">
+        <p class="date">MM/DD/YY</p>
+        <a class="thumb" href="product.html" aria-label="Order 2 product"><img src="assets/product.webp" alt=""></a>
+        <div class="actions">
+          <a href="#" class="receipt">Download Receipt</a>
+          <a href="#" class="refund">Refund</a>
+        </div>
+      </article>
+      <article class="order">
+        <p class="date">MM/DD/YY</p>
+        <a class="thumb" href="product.html" aria-label="Order 3 product"><img src="assets/product.webp" alt=""></a>
+        <div class="actions">
+          <a href="#" class="receipt">Download Receipt</a>
+          <a href="#" class="refund">Refund</a>
+        </div>
+      </article>
+      <article class="order">
+        <p class="date">MM/DD/YY</p>
+        <a class="thumb" href="product.html" aria-label="Order 4 product"><img src="assets/product.webp" alt=""></a>
+        <div class="actions">
+          <a href="#" class="receipt">Download Receipt</a>
+          <a href="#" class="refund">Refund</a>
+        </div>
+      </article>
+      <article class="order">
+        <p class="date">MM/DD/YY</p>
+        <a class="thumb" href="product.html" aria-label="Order 5 product"><img src="assets/product.webp" alt=""></a>
+        <div class="actions">
+          <a href="#" class="receipt">Download Receipt</a>
+          <a href="#" class="refund">Refund</a>
+        </div>
+      </article>
+      <article class="order">
+        <p class="date">MM/DD/YY</p>
+        <a class="thumb" href="product.html" aria-label="Order 6 product"><img src="assets/product.webp" alt=""></a>
+        <div class="actions">
+          <a href="#" class="receipt">Download Receipt</a>
+          <a href="#" class="refund">Refund</a>
+        </div>
+      </article>
+    </section>
+
+    <nav class="pager-flow" aria-label="Pages">
+      <button type="button" class="chev prev" aria-label="Previous page">&lsaquo;</button>
+      <button type="button" class="dot" aria-label="Page 1" aria-current="page"></button>
+      <button type="button" class="dot" aria-label="Page 2"></button>
+      <button type="button" class="dot" aria-label="Page 3"></button>
+      <button type="button" class="dot" aria-label="Page 4"></button>
+      <button type="button" class="dot" aria-label="Page 5"></button>
+      <button type="button" class="chev next" aria-label="Next page">&rsaquo;</button>
+    </nav>
+  </main>
+  <script src="js/account.js"></script>
+</body>
+</html>

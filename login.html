@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Register — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js"></script>
+</head>
+<body>
+  <!-- Login / Register (Figma: "Homepage - login", under the "Login/Register" label) -->
+  <main class="page home auth">
+    <h1 class="wordmark">VYNTRO</h1>
+
+    <form class="auth-form" id="login-form" style="left:159px" novalidate>
+      <h2>Login</h2>
+      <label for="login-user">Username</label>
+      <input id="login-user" name="username" autocomplete="username">
+      <label for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password">
+      <button type="submit">Login</button>
+      <p class="auth-msg" role="status"></p>
+      <a class="auth-back" href="index.html">Back to homepage</a>
+    </form>
+
+    <form class="auth-form" id="register-form" style="left:880px" novalidate>
+      <h2>Register</h2>
+      <label for="reg-user">Username</label>
+      <input id="reg-user" name="username" autocomplete="username">
+      <label for="reg-pass">Password</label>
+      <input id="reg-pass" name="password" type="password" autocomplete="new-password">
+      <label for="reg-verify">Verify Password</label>
+      <input id="reg-verify" name="verify" type="password" autocomplete="new-password">
+      <button type="submit">Register</button>
+      <p class="auth-msg" role="status"></p>
+    </form>
+
+    <!-- Script logo with a handwriting reveal: a thick "pen" path traces the letters in writing order -->
+    <svg class="script" viewBox="0 0 1833 771" aria-hidden="true">
+      <defs>
+        <mask id="pen" maskUnits="userSpaceOnUse" x="0" y="0" width="1833" height="771">
+          <path class="pen-path" pathLength="1" fill="none" stroke="#fff" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"
+            d="M150,330 Q260,200 470,150 Q500,170 460,260 L300,520 L960,50
+               M600,410 L720,300 L640,410 Q700,420 800,330 L380,690 Q420,650 560,560 L870,330
+               L880,410 Q930,300 960,330 L960,400 Q1000,330 1060,300 L1010,440
+               L1280,180 L1200,410 Q1260,330 1320,300 L1310,410
+               Q1440,280 1450,330 Q1400,420 1330,400 Q1310,360 1430,300 L1600,305
+               M950,270 L1830,190" />
+        </mask>
+      </defs>
+      <image href="assets/vyntro-script.png" width="1833" height="771" mask="url(#pen)" />
+    </svg>
+  </main>
+  <script src="js/home.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

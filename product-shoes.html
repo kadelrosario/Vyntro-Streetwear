@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Title — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js"></script>
+</head>
+<body data-guide="shoes">
+  <main class="page product-page">
+    <header>
+      <div class="hero"><h1 class="wordmark">VYNTRO</h1></div>
+      <nav class="topbar" aria-label="Account">
+        <a href="index.html">Home</a>
+        <a href="shop.html?cat=all">Shop</a>
+        <a class="only-guest" href="login.html">Login</a>
+        <a class="only-member" href="purchase-history.html">My Account</a>
+        <a href="cart.html">My Cart</a>
+        <a class="only-member" href="login.html" data-logout>Logout</a>
+      </nav>
+    </header>
+
+    <a class="back-link" href="shop.html?cat=shoes">Back to Shop page</a>
+
+    <nav class="side-nav" aria-label="Shop categories">
+      <a href="shop.html?cat=new">New</a>
+      <a href="shop.html?cat=tops">Tops</a>
+      <a href="shop.html?cat=bottoms">Bottoms</a>
+      <a href="shop.html?cat=sweatshirts">Sweatshirts</a>
+      <a href="shop.html?cat=jackets">Jackets</a>
+      <a href="shop.html?cat=accessories">Accessories</a>
+      <a href="shop.html?cat=bags">Bags</a>
+      <a href="shop.html?cat=shoes">Shoes</a>
+    </nav>
+
+    <img class="main-image" src="assets/product.webp" alt="Product image">
+    <div class="thumbs">
+      <button type="button" style="left:379px" aria-label="View image 1"><img src="assets/product.webp" alt=""></button>
+      <button type="button" style="left:491px" aria-label="View image 2"><img src="assets/product.webp" alt=""></button>
+      <button type="button" style="left:603px" aria-label="View image 3"><img src="assets/product.webp" alt=""></button>
+      <button type="button" style="left:715px" aria-label="View image 4"><img src="assets/product.webp" alt=""></button>
+      <button type="button" style="left:827px" aria-label="View image 5"><img src="assets/product.webp" alt=""></button>
+      <button type="button" style="left:939px" aria-label="View image 6"><img src="assets/product.webp" alt=""></button>
+    </div>
+
+    <h2 class="product-title">Product Title</h2>
+    <p class="price">$20</p>
+
+    <span class="size-label" id="size-label">Size</span>
+    <div class="sizes" role="group" aria-labelledby="size-label">
+      <button type="button" class="size-btn" aria-pressed="true">5</button>
+      <button type="button" class="size-btn" aria-pressed="false">6</button>
+      <button type="button" class="size-btn" aria-pressed="false">7</button>
+      <button type="button" class="size-btn" aria-pressed="false">8</button>
+      <button type="button" class="size-btn" aria-pressed="false">9</button>
+      <button type="button" class="size-btn" aria-pressed="false">10</button>
+      <button type="button" class="size-btn" aria-pressed="false">11</button>
+      <button type="button" class="size-btn" aria-pressed="false">12</button>
+      <button type="button" class="size-btn" aria-pressed="false">13</button>
+    </div>
+    <button type="button" class="size-guide-btn" aria-haspopup="dialog" aria-controls="size-guide">Size Guide</button>
+
+    <button type="button" class="add-btn" style="top:1520px">Add</button>
+    <button type="button" class="fav-btn" style="top:1523px" aria-pressed="false" aria-label="Add to favourites"><img src="assets/heart.png" alt=""></button>
+
+    <div class="accordion" style="top:1622px">
+      <div class="acc-item">
+        <button type="button" class="acc-head" aria-expanded="true" aria-controls="acc-desc">Description <span class="sign" aria-hidden="true">-</span></button>
+        <p class="acc-body" id="acc-desc">lorem ipsum dolor sit amet consectetur adipiscing elit est autem amet non quo id iusto optio harum duis corrupti qui et vero non do provident dolor soluta</p>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-ship">Shipping <span class="sign" aria-hidden="true">+</span></button>
+        <p class="acc-body" id="acc-ship" hidden>lorem ipsum dolor sit amet consectetur adipiscing elit est autem amet non quo id iusto optio harum duis.</p>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-returns">Exchanges &amp; Returns <span class="sign" aria-hidden="true">+</span></button>
+        <p class="acc-body" id="acc-returns" hidden>lorem ipsum dolor sit amet consectetur adipiscing elit est autem amet non quo id iusto optio harum duis.</p>
+      </div>
+    </div>
+  </main>
+  <script src="js/favorites.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

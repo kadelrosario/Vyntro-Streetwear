@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Favorites — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js" data-require-login></script>
+</head>
+<body>
+  <main class="page account-page">
+    <nav class="topbar" aria-label="Account">
+      <a href="index.html">Home</a>
+      <a href="shop.html?cat=all">Shop</a>
+      <a class="only-guest" href="login.html">Login</a>
+      <a class="only-member" href="purchase-history.html">My Account</a>
+      <a href="cart.html">My Cart</a>
+      <a class="only-member" href="login.html" data-logout>Logout</a>
+    </nav>
+
+    <nav class="account-nav" aria-label="My account">
+      <a href="purchase-history.html">Purchase History</a>
+      <a href="favorites.html" aria-current="page">Favorites</a>
+      <a href="my-details.html">My Details</a>
+    </nav>
+
+    <!-- Filled in by js/favorites-page.js from the products saved with the heart button -->
+    <section class="orders" id="fav-list" aria-label="Favourite products"></section>
+    <p class="fav-empty" id="fav-empty" hidden>You have no saved favorites yet. Tap the heart on any product to save it here. <a href="shop.html?cat=all">Back to Shop page</a></p>
+    <nav class="pager-flow" id="fav-pager" aria-label="Pages" hidden></nav>
+  </main>
+  <script src="js/favorites.js"></script>
+  <script src="js/favorites-page.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

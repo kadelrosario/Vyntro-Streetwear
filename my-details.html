@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Details — VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js" data-require-login></script>
+</head>
+<body>
+  <main class="page account-page">
+    <nav class="topbar" aria-label="Account">
+      <a href="index.html">Home</a>
+      <a href="shop.html?cat=all">Shop</a>
+      <a class="only-guest" href="login.html">Login</a>
+      <a class="only-member" href="purchase-history.html">My Account</a>
+      <a href="cart.html">My Cart</a>
+      <a class="only-member" href="login.html" data-logout>Logout</a>
+    </nav>
+
+    <nav class="account-nav" aria-label="My account">
+      <a href="purchase-history.html">Purchase History</a>
+      <a href="favorites.html">Favorites</a>
+      <a href="my-details.html" aria-current="page">My Details</a>
+    </nav>
+
+    <div class="details">
+      <!-- Left column: personal details. "Edit" switches this column to the form; "Save" switches back. -->
+      <form class="details-col" data-col="personal" novalidate>
+        <h2>Personal Details</h2>
+        <p class="value view-only" data-show="name">John Doe</p>
+        <div class="edit-fields short edit-only">
+          <input name="first" placeholder="First Name" autocomplete="given-name" aria-label="First name">
+          <input name="last" placeholder="Last Name" autocomplete="family-name" aria-label="Last name">
+        </div>
+
+        <h2>Primary Address</h2>
+        <p class="value view-only" data-show="address">ABCD Downtown View, USA</p>
+        <div class="edit-fields edit-only">
+          <input name="street" placeholder="Street Address" autocomplete="address-line1" aria-label="Street address">
+          <input name="apt" placeholder="Apartment, suite, unit, etc. (optional)" autocomplete="address-line2" aria-label="Apartment, suite, unit">
+          <div class="pair">
+            <input name="city" placeholder="City" autocomplete="address-level2" aria-label="City">
+            <input name="province" placeholder="Province" autocomplete="address-level1" aria-label="Province">
+          </div>
+          <div class="single"><input name="country" placeholder="Country" autocomplete="country-name" aria-label="Country"></div>
+        </div>
+
+        <h2>Email</h2>
+        <p class="value view-only" data-show="email">john.doe@example.com</p>
+        <div class="edit-fields short edit-only">
+          <input name="email" type="email" placeholder="New Email" autocomplete="email" aria-label="New email">
+        </div>
+
+        <h2>Phone Number</h2>
+        <p class="value view-only" data-show="phone">1234567890</p>
+        <div class="edit-fields short edit-only">
+          <input name="phone" type="tel" placeholder="New Phone Number" autocomplete="tel" aria-label="New phone number">
+        </div>
+
+        <button type="button" class="btn view-only" data-action="edit">Edit</button>
+        <button type="submit" class="btn edit-only">Save</button>
+        <p class="msg" role="status"></p>
+      </form>
+
+      <!-- Right column: login details -->
+      <form class="details-col" data-col="login" novalidate>
+        <h2>Login Details</h2>
+        <p class="value view-only" data-show="username">jd_14</p>
+        <div class="edit-fields short edit-only">
+          <input name="username" placeholder="New Username" autocomplete="username" aria-label="New username">
+        </div>
+
+        <h2>Password</h2>
+        <p class="value masked view-only">*********</p>
+        <div class="edit-fields short edit-only">
+          <input name="password" type="password" placeholder="New Password" autocomplete="new-password" aria-label="New password">
+          <input name="verify" type="password" placeholder="Verify Password" autocomplete="new-password" aria-label="Verify password">
+        </div>
+
+        <button type="button" class="btn view-only" data-action="edit">Edit</button>
+        <button type="submit" class="btn edit-only">Save</button>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+  </main>
+  <script src="js/account.js"></script>
+</body>
+</html>

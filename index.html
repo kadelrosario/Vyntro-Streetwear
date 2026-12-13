@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VYNTRO</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/session.js"></script>
+</head>
+<body>
+  <!-- Homepage — logged out (Figma: "Homepage - logout") -->
+  <main class="page home">
+    <h1 class="wordmark">VYNTRO</h1>
+
+    <nav aria-label="Shop categories" style="left:84px; top:440px">
+      <a href="shop.html?cat=new">New</a>
+      <a href="shop.html?cat=tops">Tops</a>
+      <a href="shop.html?cat=bottoms">Bottoms</a>
+      <a href="shop.html?cat=sweatshirts">Sweatshirts</a>
+      <a href="shop.html?cat=jackets">Jackets</a>
+      <a href="shop.html?cat=accessories">Accessories</a>
+      <a href="shop.html?cat=bags">Bags</a>
+      <a href="shop.html?cat=shoes">Shoes</a>
+      <a href="shop.html?cat=all">All</a>
+    </nav>
+
+    <nav class="only-guest" aria-label="Account" style="left:1196px; top:440px">
+      <a href="login.html">Login</a>
+      <a href="login.html">Register</a>
+      <a href="cart.html">My Cart</a>
+    </nav>
+    <nav class="only-member" aria-label="Account" style="left:1156px; top:440px">
+      <a href="purchase-history.html">My Account</a>
+      <a href="cart.html">My Cart</a>
+      <a href="purchase-history.html">Order History</a>
+      <a href="login.html" data-logout>Logout</a>
+    </nav>
+
+    <!-- Script logo with a handwriting reveal: a thick "pen" path traces the letters in writing order -->
+    <svg class="script" viewBox="0 0 1833 771" aria-hidden="true">
+      <defs>
+        <mask id="pen" maskUnits="userSpaceOnUse" x="0" y="0" width="1833" height="771">
+          <path class="pen-path" pathLength="1" fill="none" stroke="#fff" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"
+            d="M150,330 Q260,200 470,150 Q500,170 460,260 L300,520 L960,50
+               M600,410 L720,300 L640,410 Q700,420 800,330 L380,690 Q420,650 560,560 L870,330
+               L880,410 Q930,300 960,330 L960,400 Q1000,330 1060,300 L1010,440
+               L1280,180 L1200,410 Q1260,330 1320,300 L1310,410
+               Q1440,280 1450,330 Q1400,420 1330,400 Q1310,360 1430,300 L1600,305
+               M950,270 L1830,190" />
+        </mask>
+      </defs>
+      <image href="assets/vyntro-script.png" width="1833" height="771" mask="url(#pen)" />
+    </svg>
+  </main>
+  <script src="js/home.js"></script>
+</body>
+</html>
