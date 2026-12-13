@@ -726,3 +726,23 @@ html:not(.logged-in) .only-member { display: none !important; }
 .policy-body { max-width: 760px; }
 .policy-body section { padding: 0 0 48px; scroll-margin-top: 24px; }
 .policy-body p { margin: 0; font-size: 15px; line-height: 1.7; }
+
+/* ---------- Full-width brand header + footer, content stays centred at 1440px ---------- */
+/* Let the header backgrounds reach past the 1440px page sideways (still clipped top/bottom) */
+.page { overflow-x: visible; overflow-y: clip; }
+html { overflow-x: clip; }
+
+/* Red brand header and black bar: colour runs to both screen edges, contents stay put */
+.hero  { box-shadow: 0 0 0 100vmax var(--crimson); clip-path: inset(0 -100vmax); }
+.topbar { box-shadow: 0 0 0 100vmax var(--ink);    clip-path: inset(0 -100vmax); }
+
+/* Footer: full-width black band, its contents centred */
+.site-footer { width: auto; padding: 64px 0 0; }
+.footer-top,
+.footer-bottom { width: 1311px; margin-left: auto; margin-right: auto; }
+
+/* Homepage + Login/Register: the whole screen is red, design centred in the middle */
+html.full body { background: var(--crimson); min-height: 100vh; }
+
+/* Cart: fixed-height content area so the footer never crowds the cart (even with 1 item) */
+.cart-page .content { min-height: 900px; }
