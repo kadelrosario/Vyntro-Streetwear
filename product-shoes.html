@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product Title — VYNTRO</title>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
@@ -34,6 +35,7 @@
       <a href="shop.html?cat=shoes">Shoes</a>
     </nav>
 
+    <div class="pd">
     <img class="main-image" src="assets/product.webp" alt="Product image">
     <div class="thumbs">
       <button type="button" style="left:379px" aria-label="View image 1"><img src="assets/product.webp" alt=""></button>
@@ -47,6 +49,7 @@
     <h2 class="product-title">Product Title</h2>
     <p class="price">$20</p>
 
+    <div class="pd-sizes">
     <span class="size-label" id="size-label">Size</span>
     <div class="sizes" role="group" aria-labelledby="size-label">
       <button type="button" class="size-btn" aria-pressed="true">5</button>
@@ -60,9 +63,12 @@
       <button type="button" class="size-btn" aria-pressed="false">13</button>
     </div>
     <button type="button" class="size-guide-btn" aria-haspopup="dialog" aria-controls="size-guide">Size Guide</button>
+    </div>
 
+    <div class="pd-actions">
     <button type="button" class="add-btn" style="top:1520px">Add</button>
     <button type="button" class="fav-btn" style="top:1523px" aria-pressed="false" aria-label="Add to favourites"><img src="assets/heart.png" alt=""></button>
+    </div>
 
     <div class="accordion" style="top:1622px">
       <div class="acc-item">
@@ -77,6 +83,7 @@
         <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-returns">Exchanges &amp; Returns <span class="sign" aria-hidden="true">+</span></button>
         <p class="acc-body" id="acc-returns" hidden>lorem ipsum dolor sit amet consectetur adipiscing elit est autem amet non quo id iusto optio harum duis.</p>
       </div>
+    </div>
     </div>
   </main>
   <footer class="site-footer">
