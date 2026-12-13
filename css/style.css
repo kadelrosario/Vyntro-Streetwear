@@ -758,3 +758,15 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 }
 /* Login/Register: smaller, centred under the two forms */
 .home.auth .script { --w: 560px; --cx: 740px; --cy: 840px; }
+
+/* Widescreens only: signature sits in the red space at the right side, like the original design,
+   sized to fill that space (whole logo, never cropped). --bw = width of the tilted logo's box. */
+@media (min-width: 2400px) {
+  .home .script,
+  .home.auth .script {
+    --bw: min(calc(50vw - 650px), 1150px);          /* space right of the menus/forms, up to 1150px */
+    --w: calc(var(--bw) * 0.92654);                  /* 916.341 / 989: logo width from box width */
+    --cx: calc(720px + 50vw - 48px - var(--bw) / 2); /* right edge 48px from the screen edge */
+    --cy: calc(1024px - 48px - var(--bw) * 0.32181); /* bottom 48px above the design's bottom */
+  }
+}
