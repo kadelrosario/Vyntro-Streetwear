@@ -686,7 +686,7 @@ html:not(.logged-in) .only-member { display: none !important; }
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1fr 190px 190px 220px;
+  grid-template-columns: 1fr 260px 220px;
   align-items: start;
   padding-bottom: 56px;
 }
@@ -717,3 +717,12 @@ html:not(.logged-in) .only-member { display: none !important; }
   color: #8a8a8a;
 }
 .footer-bottom p { margin: 0; }
+
+/* ---------- Policies page ---------- */
+.policies { display: grid; grid-template-columns: 220px 1fr; column-gap: 80px; }
+.policy-nav { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; }
+.policy-nav a { font-size: 15px; line-height: 1.8; }
+.policy-nav a:hover { color: var(--crimson); text-decoration: none; }
+.policy-body { max-width: 760px; }
+.policy-body section { padding: 0 0 48px; scroll-margin-top: 24px; }
+.policy-body p { margin: 0; font-size: 15px; line-height: 1.7; }
