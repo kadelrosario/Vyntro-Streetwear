@@ -746,3 +746,15 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 
 /* Cart: fixed-height content area so the footer never crowds the cart (even with 1 item) */
 .cart-page .content { min-height: 900px; }
+
+/* Signature logo: whole logo visible inside the red area (no longer cropped by the page edge).
+   --w = logo width, (--cx, --cy) = centre point; the -17° tilt from the design is kept. */
+.home .script {
+  --w: 760px; --cx: 1010px; --cy: 742px;
+  width: var(--w);
+  height: calc(var(--w) * 0.42063);          /* 771 / 1833 */
+  left: calc(var(--cx) - var(--w) / 2);
+  top: calc(var(--cy) - var(--w) * 0.42063 / 2);
+}
+/* Login/Register: smaller, centred under the two forms */
+.home.auth .script { --w: 560px; --cx: 740px; --cy: 840px; }
