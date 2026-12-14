@@ -898,7 +898,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .account-page {
     min-height: 0;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: calc(var(--pad) + 180px) minmax(0, 1fr);   /* margin + menu text (about 146px) + gap */
     align-items: start;
   }
   .account-page > .topbar { grid-column: 1 / -1; }
@@ -936,7 +936,6 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .orders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .details { grid-template-columns: 1fr; row-gap: 48px; }
   .shop-page, .product-page { grid-template-columns: 170px minmax(0, 1fr); }
-  .account-page { grid-template-columns: 180px minmax(0, 1fr); }
   .footer-top { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .footer-mark { grid-column: 1 / -1; }
   .guide { padding: 28px 28px 36px; }
