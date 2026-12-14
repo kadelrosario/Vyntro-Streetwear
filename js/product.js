@@ -103,7 +103,7 @@ function buildModal() {
         <button class="modal-close" type="button" aria-label="Close size guide"><img src="assets/close.png" alt=""></button>
       </div>
       <div class="guide">
-        <div class="guide-select">
+        <div class="dropdown">
           <select aria-label="Size chart category">${options}</select>
         </div>
         <h2>SIZE GUIDE</h2>
@@ -117,7 +117,7 @@ function buildModal() {
 }
 
 function selectCategory(modal, key) {
-  modal.querySelector(".guide-select select").value = key;
+  modal.querySelector(".dropdown select").value = key;
   modal.querySelectorAll(".panel").forEach((p) => {
     p.hidden = p.id !== `panel-${key}`;
   });
@@ -132,6 +132,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (NO_SIZE_CATEGORIES.includes(cat)) document.body.classList.add("no-sizes");
   const back = document.querySelector(".back-link");
   if (back && cat) back.href = `${back.getAttribute("href").split("?")[0]}?cat=${cat}`;
+
+  // Phones: category dropdown opens the shop page on that category
+  const catSelect = document.querySelector(".cat-select select");
+  catSelect.addEventListener("change", () => vyntroGo(`shop.html?cat=${catSelect.value}`));
+  window.addEventListener("pageshow", () => { catSelect.value = ""; }); // also after the Back button
 
   // Size picker
   document.querySelectorAll(".size-btn").forEach((btn) => {
@@ -209,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
   opener.addEventListener("click", open);
   modal.querySelector(".modal-close").addEventListener("click", close);
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); }); // click outside the card
-  modal.querySelector(".guide-select select").addEventListener("change", (e) => selectCategory(modal, e.target.value));
+  modal.querySelector(".dropdown select").addEventListener("change", (e) => selectCategory(modal, e.target.value));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
 });
 

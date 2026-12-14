@@ -6,10 +6,10 @@
   <title>Product Title — VYNTRO</title>
   <link rel="preload" href="fonts/danfo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cutive-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=202612132052">
-  <link rel="stylesheet" href="css/style.css?v=202612132052">
-  <script src="js/session.js?v=202612132052"></script>
-  <script src="js/page-fade.js?v=202612132052"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=202612132054">
+  <link rel="stylesheet" href="css/style.css?v=202612132054">
+  <script src="js/session.js?v=202612132054"></script>
+  <script src="js/page-fade.js?v=202612132054"></script>
 </head>
 <body data-guide="tops">
   <main class="page product-page">
@@ -27,6 +27,21 @@
 
     <a class="back-link" href="shop.html">Back to Shop page</a>
 
+    <!-- Phones: the category menu becomes this dropdown -->
+    <div class="dropdown cat-select">
+      <select aria-label="Shop category">
+        <option value="" selected disabled>Shop by category</option>
+        <option value="all">All</option>
+        <option value="new">New</option>
+        <option value="tops">Tops</option>
+        <option value="bottoms">Bottoms</option>
+        <option value="sweatshirts">Sweatshirts</option>
+        <option value="jackets">Jackets</option>
+        <option value="accessories">Accessories</option>
+        <option value="bags">Bags</option>
+        <option value="shoes">Shoes</option>
+      </select>
+    </div>
     <nav class="side-nav" aria-label="Shop categories">
       <a href="shop.html?cat=new">New</a>
       <a href="shop.html?cat=tops">Tops</a>
@@ -113,8 +128,8 @@
       <a href="#" class="footer-top-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
     </div>
   </footer>
-  <script src="js/favorites.js?v=202612132052"></script>
-  <script src="js/fade.js?v=202612132052"></script>
-  <script src="js/product.js?v=202612132052"></script>
+  <script src="js/favorites.js?v=202612132054"></script>
+  <script src="js/fade.js?v=202612132054"></script>
+  <script src="js/product.js?v=202612132054"></script>
 </body>
 </html>

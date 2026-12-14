@@ -5,12 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const tiles = [...grid.querySelectorAll("a")];
   const dots = [...document.querySelectorAll(".pager .dot")];
   const sideLinks = [...document.querySelectorAll(".side-nav a")];
+  const catSelect = document.querySelector(".cat-select select"); // phones: dropdown instead of the side menu
   let cat = catOf(location.href);
   let current = 0;
 
   // Highlight the selected category in the side menu and name it in the tab title.
   const showCategory = () => {
     sideLinks.forEach((a) => (catOf(a.href) === cat ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    catSelect.value = cat;
     const active = sideLinks.find((a) => catOf(a.href) === cat);
     document.title = `${active ? active.textContent : "Shop"} — VYNTRO`;
   };
@@ -46,14 +48,17 @@ document.addEventListener("DOMContentLoaded", () => {
     showDot();
     vyntroFade(grid, setLinks);
   };
+  const pick = (next) => {
+    if (next === cat) return;
+    history.pushState(null, "", `shop.html?cat=${next}`);
+    changeCategory(next);
+  };
   document.querySelectorAll('.side-nav a, .topbar a[href^="shop.html"]').forEach((a) => a.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // let "open in new tab" work
     e.preventDefault();
-    const next = catOf(a.href);
-    if (next === cat) return;
-    history.pushState(null, "", a.href);
-    changeCategory(next);
+    pick(catOf(a.href));
   }));
+  catSelect.addEventListener("change", () => pick(catSelect.value));
   // Browser Back / Forward between categories
   window.addEventListener("popstate", () => changeCategory(catOf(location.href)));
 });
