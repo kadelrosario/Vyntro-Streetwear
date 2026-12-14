@@ -665,6 +665,7 @@ html:not(.logged-in) .only-member { display: none !important; }
 /* Login page: "Back to homepage" under the Login form */
 .auth-back { align-self: center; margin-top: 40px; font-size: 14px; text-decoration: underline; }
 .auth-back:hover { text-decoration: none; }
+.auth-back-phone { display: none; color: var(--white); font-size: 14px; text-decoration: underline; }  /* phones only */
 
 /* Checkout: "Ship to a different address?" slide-out form */
 .ship-panel {
@@ -952,6 +953,9 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     grid-template-areas: "mark" "left" "right" "script";
     row-gap: 32px;
   }
+  .home.auth { grid-template-areas: "mark" "left" "right" "script" "back"; }
+  .auth-back { display: none; }
+  .auth-back-phone { display: block; grid-area: back; justify-self: start; padding: 8px 0; }
   .home nav[aria-label="Account"] { justify-self: start; }
   .home nav a { font-size: 16px; line-height: 1.75; }
   #login-form, #register-form { justify-self: stretch; max-width: none; }
