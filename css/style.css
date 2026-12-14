@@ -955,10 +955,10 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
-  .topbar { justify-content: center; gap: 8px 18px; }
-  /* Black bar: only Login/Register or Logout; the rest is in the bottom menu */
-  .topbar a:not([href="login.html"]) { display: none; }
-  .topbar .only-guest::after { content: "/Register"; }
+  .topbar { min-height: 38px; padding-top: 0; padding-bottom: 0; }
+  /* Black bar: only Logout, on the right, when logged in; the rest is in the bottom menu */
+  .topbar a:not([data-logout]) { display: none; }
+  .topbar a[data-logout] { padding: 9px 0; }   /* easier to tap */
 
   .bottom-nav {
     position: fixed; z-index: 50;
