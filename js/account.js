@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (next === current) return;
     current = next;
     dots.forEach((d, n) => (n === current ? d.setAttribute("aria-current", "page") : d.removeAttribute("aria-current")));
+    const nextBtn = pager.querySelector(".next");
+    if (nextBtn) nextBtn.style.visibility = current === dots.length - 1 ? "hidden" : ""; // no "next" on the last page
     vyntroFade(orders, () => {}); // fade the orders out and back in (js/fade.js)
   };
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));

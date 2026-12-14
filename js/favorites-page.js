@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `<button type="button" class="chev" data-go="${page - 1}" aria-label="Previous page">&lsaquo;</button>` +
       Array.from({ length: pages }, (_, i) =>
         `<button type="button" class="dot" data-go="${i}" aria-label="Page ${i + 1}"${i === page ? ' aria-current="page"' : ""}></button>`).join("") +
-      `<button type="button" class="chev" data-go="${page + 1}" aria-label="Next page">&rsaquo;</button>`;
+      `<button type="button" class="chev next" data-go="${page + 1}" aria-label="Next page"${page === pages - 1 ? ' style="visibility:hidden"' : ""}>&rsaquo;</button>`;
   }
 
   list.addEventListener("click", (e) => {
@@ -52,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Highlight the new dot now; fade the favourites out, show the next page, fade in (js/fade.js)
     pager.querySelectorAll(".dot").forEach((d, i) =>
       i === page ? d.setAttribute("aria-current", "page") : d.removeAttribute("aria-current"));
+    pager.querySelector(".next").style.visibility = page === pages - 1 ? "hidden" : ""; // no "next" on the last page
     vyntroFade(list, render);
   });
 
