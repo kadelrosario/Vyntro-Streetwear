@@ -26,8 +26,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Pagination
   const dots = [...document.querySelectorAll(".pager .dot")];
   let current = 0;
+  const prevBtn = document.querySelector(".pager .chev.prev");
   const nextBtn = document.querySelector(".pager .chev.next");
-  const showNext = () => { if (nextBtn) nextBtn.style.visibility = current === dots.length - 1 ? "hidden" : ""; };
+  // No "previous" on the first page, no "next" on the last page
+  const showArrows = () => {
+    if (prevBtn) prevBtn.style.visibility = current === 0 ? "hidden" : "";
+    if (nextBtn) nextBtn.style.visibility = current === dots.length - 1 ? "hidden" : "";
+  };
+  showArrows();
   const grid = document.querySelector(".grid");
   const go = (i) => {
     const next = (i + dots.length) % dots.length;
@@ -37,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (n === current) d.setAttribute("aria-current", "page");
       else d.removeAttribute("aria-current");
     });
-    showNext(); // no "next" on the last page
+    showArrows();
     // Bring the top of the products into view, then fade to the next page (js/fade.js)
     const top = tiles[0].getBoundingClientRect().top + scrollY - 40;
     if (top < scrollY) window.scrollTo({ top, behavior: "smooth" });
