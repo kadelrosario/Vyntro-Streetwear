@@ -540,7 +540,8 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 .no-sizes .accordion { transform: translateY(-79px); }
 
 /* ---------- Account pages (Figma: Purchase History / Favorites / My Details) ---------- */
-.account-page { min-height: 1024px; height: auto; overflow: visible; padding-bottom: 90px; }
+.account-page { min-height: 1306px; height: auto; overflow: visible; padding-bottom: 90px; }
+.account-page .hero,
 .account-page .topbar { position: relative; top: 0; }
 .account-page [hidden] { display: none; }
 
@@ -551,7 +552,7 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 
 .account-nav {
   position: absolute;
-  left: 36px; top: 179px;
+  left: 36px; top: 525px;   /* 179px below the top of the black bar */
   display: flex;
   flex-direction: column;
 }
@@ -907,10 +908,10 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     grid-template-columns: calc(var(--pad) + 180px) minmax(0, 1fr);   /* margin + menu text (about 146px) + gap */
     align-items: start;
   }
-  .favorites-page { min-height: 820px; }   /* fixed height, however many products are saved */
-  .account-page > .topbar { grid-column: 1 / -1; }
+  .favorites-page { min-height: calc(820px + 24.03vw); }   /* fixed height, however many products are saved */
+  .account-page > header { grid-column: 1 / -1; }
   .account-nav { position: static; grid-column: 1; padding: 56px 0 0 var(--pad); }
-  .account-page > :not(.topbar):not(.account-nav) { grid-column: 2; }
+  .account-page > :not(header):not(.account-nav) { grid-column: 2; }
   .orders {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: clamp(20px, 4vw, 140px);
@@ -973,7 +974,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .shop-page, .product-page, .account-page { grid-template-columns: minmax(0, 1fr); }
   .side-nav, .account-nav { display: none; }
   .phone-menu { display: block; grid-column: 1; width: auto; margin: 20px var(--pad) 0; }
-  .account-page > :not(.topbar):not(.account-nav) { grid-column: 1; }
+  .account-page > :not(header):not(.account-nav) { grid-column: 1; }
   .grid, .pager, .pd { grid-column: 1; }
   .grid { padding: 24px var(--pad) 0; gap: 14px; }
   .pager { padding-right: 0; margin-top: 40px; }
@@ -1028,14 +1029,17 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 
 /* ---------- Fade between pages (js/page-fade.js) ----------
    .fade-out / .fade-in go on <html>. With .fade-frame the parts both pages share
-   (red title, black bar, account menu, red background) stay still and only the rest fades. */
+   (red title, black bar, red background) stay still and only the rest fades. Between two
+   My Account pages (.fade-menu) the account menu stays still too. */
 @keyframes page-out { to   { opacity: 0; } }
 @keyframes page-in  { from { opacity: 0; } }
 
 html.fade-out:not(.fade-frame) body { animation: page-out .5s ease forwards; }
 html.fade-in:not(.fade-frame) body  { animation: page-in .5s ease backwards; }
 
-html.fade-out.fade-frame .page > :not(header):not(.topbar):not(.account-nav):not(.account-select),
+html.fade-out.fade-frame:not(.fade-menu) .page > :not(header),
+html.fade-out.fade-menu .page > :not(header):not(.account-nav):not(.account-select),
 html.fade-out.fade-frame .site-footer { animation: page-out .5s ease forwards; }
-html.fade-in.fade-frame .page > :not(header):not(.topbar):not(.account-nav):not(.account-select),
+html.fade-in.fade-frame:not(.fade-menu) .page > :not(header),
+html.fade-in.fade-menu .page > :not(header):not(.account-nav):not(.account-select),
 html.fade-in.fade-frame .site-footer { animation: page-in .5s ease backwards; }

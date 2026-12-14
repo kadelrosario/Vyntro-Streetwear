@@ -15,16 +15,21 @@ window.vyntroGo = (() => {
     return "store";
   };
   const here = kindOf(location.href);
+  // Shop and My Account pages have the same title and black bar; two My Account pages also share their menu
+  const setFrame = (other) => {
+    root.classList.toggle("fade-frame", Boolean(other) && (other === "red") === (here === "red"));
+    root.classList.toggle("fade-menu", other === "account" && here === "account");
+  };
 
   // Arriving (also with Back / Forward)
   const fadeIn = () => {
-    root.classList.remove("fade-out", "fade-in", "fade-frame");
+    root.classList.remove("fade-out", "fade-in", "fade-frame", "fade-menu");
     if (reduced()) return;
     void root.offsetWidth; // restart the animation
-    root.classList.toggle("fade-frame", sessionStorage.getItem(KEY) === here);
+    setFrame(sessionStorage.getItem(KEY));
     root.classList.add("fade-in");
     root.style.setProperty("--write-delay", ".8s"); // homepage signature waits for the fade
-    setTimeout(() => root.classList.remove("fade-in", "fade-frame"), HALF + 100);
+    setTimeout(() => root.classList.remove("fade-in", "fade-frame", "fade-menu"), HALF + 100);
   };
   fadeIn();
   window.addEventListener("pageshow", (e) => { if (e.persisted) fadeIn(); });
@@ -39,13 +44,13 @@ window.vyntroGo = (() => {
     target = url; // clicking another link mid-fade goes to the latest one
     if (leaving) return;
     root.classList.remove("fade-in");
-    root.classList.toggle("fade-frame", kindOf(url) === here && scrollY === 0);
+    setFrame(scrollY === 0 ? kindOf(url) : "");
     root.classList.add("fade-out");
     setTimeout(() => {
       location.href = target;
       target = null;
       // Page change cancelled or failed: show this page again
-      setTimeout(() => root.classList.remove("fade-out", "fade-frame"), 4000);
+      setTimeout(() => root.classList.remove("fade-out", "fade-frame", "fade-menu"), 4000);
     }, HALF);
   };
 
