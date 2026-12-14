@@ -980,8 +980,8 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
   }
-  .nav-home    { --icon: url("../assets/icon-home.svg"); }
-  .nav-cart    { --icon: url("../assets/icon-cart.svg"); }
+  .nav-home    { --icon: url("../assets/icon-home.svg?v=2"); }
+  .nav-cart    { --icon: url("../assets/icon-cart.svg?v=2"); }
   .nav-account { --icon: url("../assets/icon-account.svg"); }
   .bottom-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
   /* Room at the end of every page so the menu never covers anything */
