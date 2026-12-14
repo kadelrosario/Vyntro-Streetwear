@@ -1013,3 +1013,20 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 }
 .pager .chev { top: 0; }
 .pager-flow { gap: 11px; }
+
+/* Carousel arrows drawn as CSS chevrons (the ‹ › characters sit low in the font),
+   so they're centred exactly on the dots. The buttons keep their aria-labels. */
+.pager .chev,
+.pager-flow .chev { font-size: 0; color: var(--ink); }
+.pager .chev::before,
+.pager-flow .chev::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-2px) rotate(45deg);       /* › */
+}
+.pager .chev.prev::before,
+.pager-flow .chev.prev::before { transform: translateX(2px) rotate(-135deg); }   /* ‹ */
+.pager .chev:hover,
+.pager-flow .chev:hover { color: var(--crimson); }
