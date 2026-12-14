@@ -166,10 +166,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Thumbnails swap the main image
+  // Thumbnails swap the main image with a fade (js/fade.js)
   const main = document.querySelector(".main-image");
-  document.querySelectorAll(".thumbs button").forEach((t) => {
-    t.addEventListener("click", () => { main.src = t.querySelector("img").src; });
+  let shown = 0;
+  document.querySelectorAll(".thumbs button").forEach((t, i) => {
+    t.addEventListener("click", () => {
+      if (i === shown) return;   // already showing this one
+      shown = i;
+      vyntroFade(main, () => { main.src = t.querySelector("img").src; });
+    });
   });
 
   // Accordion
@@ -207,4 +212,34 @@ document.addEventListener("DOMContentLoaded", () => {
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); }); // click outside the card
   modal.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => selectTab(modal, b.dataset.tab)));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+});
+
+// Small product images: touch screens swipe the row natively (css/style.css);
+// this adds the same with a mouse, by dragging, when the row is wider than the screen.
+document.addEventListener("DOMContentLoaded", () => {
+  const row = document.querySelector(".thumbs");
+  if (!row) return;
+  const update = () => row.classList.toggle("can-drag", row.scrollWidth > row.clientWidth + 1 && getComputedStyle(row).overflowX === "auto");
+  new ResizeObserver(update).observe(row);
+  update();
+
+  let startX = null, startScroll = 0, moved = false;
+  row.addEventListener("pointerdown", (e) => {
+    moved = false;
+    if (e.pointerType !== "mouse" || e.button || !row.classList.contains("can-drag")) return;
+    startX = e.clientX;
+    startScroll = row.scrollLeft;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (startX === null) return;
+    if (Math.abs(e.clientX - startX) > 5) { moved = true; row.classList.add("dragging"); }
+    if (moved) row.scrollLeft = startScroll - (e.clientX - startX);
+  });
+  const stop = () => { startX = null; row.classList.remove("dragging"); };
+  window.addEventListener("pointerup", stop);
+  window.addEventListener("pointercancel", stop);
+  row.addEventListener("dragstart", (e) => e.preventDefault());           // don't drag the picture itself
+  row.addEventListener("click", (e) => {                                   // a drag isn't a click
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
 });

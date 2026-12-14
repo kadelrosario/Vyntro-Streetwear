@@ -840,8 +840,20 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     display: flex; flex-direction: column; align-items: center;
   }
   .main-image { position: static; width: 100%; height: auto; aspect-ratio: 1; }
-  .thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 15px; width: 100%; margin-top: 27px; }
-  .thumbs button { position: static; width: auto; height: auto; aspect-ratio: 1; }
+  /* Small product images: full size (97px); when the row doesn't fit, swipe or drag it sideways */
+  .thumbs {
+    display: flex; gap: 15px;
+    width: 100%; margin-top: 27px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumbs button { position: static; flex: 0 0 97px; width: auto; height: auto; aspect-ratio: 1; scroll-snap-align: start; }
+  .thumbs button:focus-visible { outline-offset: -2px; }
+  .thumbs.can-drag { cursor: grab; }
+  .thumbs.can-drag button { cursor: inherit; }
+  .thumbs.dragging { cursor: grabbing; scroll-snap-type: none; }
   .product-title, .price { position: static; width: 100%; }
   .product-title { margin-top: 24px; }
   .price { margin-top: 14px; }
@@ -945,7 +957,8 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .grid { padding: 24px var(--pad) 0; gap: 14px; }
   .pager { padding-right: 0; margin-top: 40px; }
   .pd { margin-top: 16px; }
-  .thumbs { gap: 8px; }
+  .thumbs { gap: 10px; }
+  .thumbs button { flex-basis: min(97px, calc((100% - 30px) / 3.5)); }   /* half an image peeks in: there is more to swipe */
   .size-btn { width: 38px; height: 34px; font-size: 13px; }
   .orders { padding: 32px var(--pad) 0; column-gap: 14px; row-gap: 32px; }
   .pager-flow { margin: 40px 0 0; }

@@ -1,6 +1,6 @@
 // VYNTRO fade: fades the products out, swaps them, fades them back in.
 // 1s in total (0.5s out + 0.5s in, set by .carousel-fade in css/style.css).
-// Used by the page dots (Shop, Purchase History, Favorites) and the shop categories.
+// Used by the page dots (Shop, Purchase History, Favorites), the shop categories and the product thumbnails.
 window.vyntroFade = (() => {
   const HALF = 500; // ms, must match the CSS transition
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
