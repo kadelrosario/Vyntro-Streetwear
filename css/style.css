@@ -964,7 +964,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     position: fixed; z-index: 50;
     left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
     transform: translateX(-50%);
-    width: min(340px, calc(100% - 32px)); height: 64px;
+    width: min(290px, calc(100% - 32px)); height: 54px;
     display: flex;
     padding: 0 12px;
     border-radius: 32px;
@@ -975,7 +975,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .bottom-nav a { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 32px; }
   .bottom-nav a::before {
     content: "";
-    width: 28px; height: 28px;
+    width: 24px; height: 24px;
     background: currentColor;
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
