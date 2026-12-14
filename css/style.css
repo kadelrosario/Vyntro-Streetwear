@@ -950,15 +950,49 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .guide { padding: 28px 28px 36px; }
 }
 
+/* ---------- Bottom menu (phones only): home, cart, account ---------- */
+.bottom-nav { display: none; }
+
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
   .topbar { justify-content: center; gap: 8px 18px; }
+  /* Black bar: only Login/Register or Logout; the rest is in the bottom menu */
+  .topbar a:not([href="login.html"]) { display: none; }
+  .topbar .only-guest::after { content: "/Register"; }
+
+  .bottom-nav {
+    position: fixed; z-index: 50;
+    left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(340px, calc(100% - 32px)); height: 64px;
+    display: flex;
+    padding: 0 12px;
+    border-radius: 32px;
+    background: var(--crimson); color: var(--white);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  }
+  html.full .bottom-nav { background: var(--white); color: var(--crimson); }   /* Homepage + Login */
+  .bottom-nav a { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 32px; }
+  .bottom-nav a::before {
+    content: "";
+    width: 28px; height: 28px;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .nav-home    { --icon: url("../assets/icon-home.svg"); }
+  .nav-cart    { --icon: url("../assets/icon-cart.svg"); }
+  .nav-account { --icon: url("../assets/icon-account.svg"); }
+  .bottom-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+  /* Room at the end of every page so the menu never covers anything */
+  .site-footer { padding-bottom: 96px; }
+  html.full .page { padding-bottom: calc(112px + 10vw); }   /* 10vw: the tilted signature logo */
   .topbar a { font-size: 14px; }
 
   /* Homepage + Login: one column */
   .home, .home.auth {
     grid-template-columns: 1fr;
-    grid-template-areas: "mark" "left" "right" "script";
+    grid-template-areas: "mark" "left" "script";   /* account links are in the bottom menu */
     row-gap: 32px;
   }
   .home.auth { grid-template-areas: "mark" "back" "left" "right" "script"; row-gap: 24px; }
@@ -966,7 +1000,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   #register-form { margin-top: 8px; }
   .auth-back { display: none; }
   .auth-back-phone { display: block; grid-area: back; justify-self: start; padding: 8px 0; }
-  .home nav[aria-label="Account"] { justify-self: start; }
+  .home nav[aria-label="Account"] { display: none; }
   .home nav a { font-size: 16px; line-height: 1.75; }
   #login-form, #register-form { justify-self: stretch; max-width: none; }
   .home .script, .home.auth .script { width: 88vw; justify-self: center; margin: 8px 0 0; }
