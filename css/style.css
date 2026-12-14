@@ -843,6 +843,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   }
   .pager .dot, .pager .chev { position: static; }
   .pager .prev { order: -1; }
+  .pager .next { order: 1; }
 
   .pd {
     grid-column: 2;
@@ -1001,3 +1002,14 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 /* Carousel page change: fade out 0.5s, swap, fade in 0.5s (js/fade.js) */
 .carousel-fade { transition: opacity .5s ease; }
 .carousel-fade.is-out { opacity: 0; }
+
+/* Carousel arrows: same small box on both sides, tight to the dots */
+.pager-flow .chev,
+.pager .chev {
+  width: 16px; height: 16px;
+  padding: 0;
+  display: inline-grid; place-items: center;
+  font-size: 18px; line-height: 1;
+}
+.pager .chev { top: 0; }
+.pager-flow { gap: 11px; }
