@@ -5,8 +5,8 @@
   <!-- Shown at any wrong address, even inside made-up folders: point every link at the site's own folder.
        Opened directly as a file, the normal links already work. -->
   <script>
-    if (location.hostname.endsWith("github.io")) document.write('<base href="/Vyntro-Streetwear/">');
-    else if (location.hostname === "localhost") document.write('<base href="/">');
+    const siteFolder = location.hostname.endsWith("github.io") ? "/Vyntro-Streetwear/" : location.hostname === "localhost" ? "/" : "";
+    if (siteFolder) document.head.append(Object.assign(document.createElement("base"), { href: siteFolder }));
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Error 404 — VYNTRO</title>
