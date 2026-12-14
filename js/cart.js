@@ -3,6 +3,10 @@
 const DELIVERY = 10;
 const TAX_RATE = 1 / 12; // $5 tax on the $60 design subtotal
 
+// Demo card shown on the checkout page (a well-known test number, not a real card)
+const DEMO_CARD = { "card-number": "4242 4242 4242 4242", exp: "12/34", cvc: "123" };
+const digits = (text) => text.replace(/\D/g, "");
+
 const money = (n) => `$${Math.round(n)}`;
 
 function updateSummary() {
@@ -52,10 +56,37 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".promo-msg").textContent = code ? "This promo code isn't valid." : "Enter a promo code.";
   });
 
-  // Checkout form: a design mock-up, so nothing is sent anywhere.
+  // Checkout form: a design mock-up, so nothing is sent anywhere. A submitted order goes to the Thank You page.
   document.querySelector(".checkout-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    document.querySelector(".form-note").textContent = "Design preview only: no order was placed and no details were sent.";
+    if (!document.querySelector(".cart-item")) {
+      document.querySelector(".form-note").textContent = "Your cart is empty.";
+      return;
+    }
+    // Only the demo card works, so nobody tries this with a real one
+    const wrong = Object.keys(DEMO_CARD).map((id) => document.getElementById(id))
+      .filter((input) => digits(input.value) !== digits(DEMO_CARD[input.id]));
+    Object.keys(DEMO_CARD).forEach((id) => {
+      const input = document.getElementById(id);
+      input.setAttribute("aria-invalid", String(wrong.includes(input)));
+    });
+    document.getElementById("card-error").textContent = wrong.length ? "Please use the demo card details shown above." : "";
+    if (wrong.length) {
+      wrong[0].focus({ preventScroll: true });
+      document.querySelector(".demo-card").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    vyntroGo("thank-you.html");
+  });
+
+  // "Use demo card" fills in the card details
+  document.getElementById("use-demo-card")?.addEventListener("click", () => {
+    Object.entries(DEMO_CARD).forEach(([id, value]) => {
+      const input = document.getElementById(id);
+      input.value = value;
+      input.removeAttribute("aria-invalid");
+    });
+    document.getElementById("card-error").textContent = "";
   });
 
   updateSummary();

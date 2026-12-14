@@ -532,6 +532,17 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 
 .form-note { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--crimson); }
 
+/* Checkout: demo card visitors can use */
+.demo-card { max-width: 750px; margin-bottom: 28px; padding: 20px 22px; background: #f4f3ef; font-size: 15px; line-height: 1.5; }
+.demo-card p { margin: 0 0 14px; }
+.demo-card dl { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0 0 18px; }
+.demo-card dt { font-size: 13px; color: #6b6b6b; }
+.demo-card dd { margin: 0; }
+.demo-card button { height: 40px; padding: 0 22px; border: 0; background: var(--crimson); color: var(--white); font: 15px var(--font-body); cursor: pointer; }
+.card-error { margin: 16px 0 0; font-size: 14px; color: var(--crimson); }
+.card-error:empty { display: none; }
+.payment input[aria-invalid="true"] { border-color: var(--crimson); }
+
 /* Bags & Accessories: no sizes, no Size Guide; pull the rest of the page up into the gap */
 .no-sizes .size-label,
 .no-sizes .sizes,
@@ -739,6 +750,18 @@ html:not(.logged-in) .only-member { display: none !important; }
 .policy-body section { padding: 0 0 48px; scroll-margin-top: 24px; }
 .policy-body p { margin: 0; font-size: 15px; line-height: 1.7; }
 
+/* ---------- Message pages: Thank you, Error 404 ---------- */
+.message { max-width: 960px; min-height: 640px; margin: 0 auto; padding: 108px 96px 110px; text-align: center; }
+.message h2 {
+  margin: 0 0 44px;
+  font: 400 60px/1.1 var(--font-title);
+  text-transform: uppercase; color: var(--crimson);
+}
+.message p { margin: 0 0 22px; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.message .brand { font-family: var(--font-title); color: var(--crimson); }
+.message a { color: var(--crimson); }
+.message-left p { text-align: left; text-wrap: wrap; }
+
 /* ---------- Full-width brand header + footer, content stays centred at 1440px ---------- */
 /* Let the header backgrounds reach past the 1440px page sideways (still clipped top/bottom) */
 .page { overflow-x: visible; overflow-y: clip; }
@@ -895,6 +918,9 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   /* ---- Cart + Checkout + Policies ---- */
   .content { padding: clamp(32px, 5vw, 70px) var(--pad) 96px; }
   .cart-page .content { min-height: 820px; }
+  .message { width: 100%; min-height: 480px; padding: clamp(48px, 8vw, 108px) var(--pad) 96px; }
+  .message h2 { font-size: clamp(38px, 5.5vw, 60px); margin-bottom: clamp(24px, 4vw, 44px); }
+  .message p { font-size: clamp(15px, 1.8vw, 18px); }
   .cart-page { min-height: 0; }
   .cart-layout { grid-template-columns: minmax(0, 1fr) minmax(300px, 514px); column-gap: clamp(32px, 6vw, 140px); }
   .form-grid { column-gap: clamp(20px, 6vw, 151px); }

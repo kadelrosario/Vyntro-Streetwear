@@ -6,10 +6,10 @@
   <title>Checkout — VYNTRO</title>
   <link rel="preload" href="fonts/danfo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cutive-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=20261213213909">
-  <link rel="stylesheet" href="css/style.css?v=20261213213909">
-  <script src="js/session.js?v=20261213213909"></script>
-  <script src="js/page-fade.js?v=20261213213909"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=20261214122600">
+  <link rel="stylesheet" href="css/style.css?v=20261214122600">
+  <script src="js/session.js?v=20261214122600"></script>
+  <script src="js/page-fade.js?v=20261214122600"></script>
 </head>
 <body class="footer-bottom-page">
   <main class="page flow-page">
@@ -81,17 +81,28 @@
 
       <section class="payment" aria-labelledby="payment-details">
         <h2 class="h-section" id="payment-details">Payment Details</h2>
+        <!-- Demo card so visitors can try the checkout (js/cart.js accepts only this one) -->
+        <div class="demo-card">
+          <p><strong>This is a demo store.</strong> Please don't enter a real card. Use this one to try the checkout:</p>
+          <dl>
+            <div><dt>Card Number</dt><dd>4242 4242 4242 4242</dd></div>
+            <div><dt>Expiration</dt><dd>12/34</dd></div>
+            <div><dt>CVC</dt><dd>123</dd></div>
+          </dl>
+          <button type="button" id="use-demo-card">Use demo card</button>
+        </div>
         <div class="field card-field">
           <label for="card-number">Card Number:</label>
-          <input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+          <input id="card-number" inputmode="numeric" autocomplete="off" aria-describedby="card-error" placeholder="1234 5678 9012 3456">
           <img src="assets/cards.png" alt="Accepted cards">
         </div>
         <div class="pay-row">
-          <div class="field"><label for="exp">Expiration</label><input id="exp" autocomplete="cc-exp" placeholder="MM/YY"></div>
-          <div class="field"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC"></div>
+          <div class="field"><label for="exp">Expiration</label><input id="exp" inputmode="numeric" autocomplete="off" aria-describedby="card-error" placeholder="MM/YY"></div>
+          <div class="field"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" autocomplete="off" aria-describedby="card-error" placeholder="CVC"></div>
           <div class="field"><label for="pay-zip">Zip Code</label><input id="pay-zip" autocomplete="postal-code"></div>
           <div class="field"><label for="pay-country">Country</label><input id="pay-country" autocomplete="country-name"></div>
         </div>
+        <p class="card-error" id="card-error" role="alert"></p>
       </section>
 
       <div class="cart-layout">
@@ -204,6 +215,6 @@
     <a class="nav-account only-member" href="purchase-history.html" aria-label="My Account"></a>
     <a class="nav-account only-guest" href="login.html" aria-label="Login or register"></a>
   </nav>
-  <script src="js/cart.js?v=20261213213909"></script>
+  <script src="js/cart.js?v=20261214122600"></script>
 </body>
 </html>
