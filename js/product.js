@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showFav(VyntroFavorites.has(product.id));
     fav.addEventListener("click", () => {
       // Favourites live in My Account, so guests are asked to log in first
-      if (!VyntroSession.isLoggedIn()) { location.href = "login.html"; return; }
+      if (!VyntroSession.isLoggedIn()) { vyntroGo("login.html"); return; }
       if (VyntroFavorites.has(product.id)) VyntroFavorites.remove(product.id);
       else VyntroFavorites.add({ ...product, saved: VyntroFavorites.today() });
       showFav(VyntroFavorites.has(product.id));

@@ -393,7 +393,7 @@ body.modal-open { overflow: hidden; }
   stroke-dashoffset: 1;   /* hidden until writing starts */
 }
 .home .script.writing .pen-path {
-  animation: write-logo 2.6s cubic-bezier(.45, .05, .35, 1) .3s forwards;
+  animation: write-logo 2.6s cubic-bezier(.45, .05, .35, 1) var(--write-delay, .3s) forwards;
 }
 @keyframes write-logo {
   to { stroke-dashoffset: 0; }
@@ -992,3 +992,17 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 .carousel-fade { transition: opacity .5s ease; }
 .carousel-fade.is-out { opacity: 0; }
 
+
+/* ---------- Fade between pages (js/page-fade.js) ----------
+   .fade-out / .fade-in go on <html>. With .fade-frame the parts both pages share
+   (red title, black bar, account menu, red background) stay still and only the rest fades. */
+@keyframes page-out { to   { opacity: 0; } }
+@keyframes page-in  { from { opacity: 0; } }
+
+html.fade-out:not(.fade-frame) body { animation: page-out .5s ease forwards; }
+html.fade-in:not(.fade-frame) body  { animation: page-in .5s ease backwards; }
+
+html.fade-out.fade-frame .page > :not(header):not(.topbar):not(.account-nav),
+html.fade-out.fade-frame .site-footer { animation: page-out .5s ease forwards; }
+html.fade-in.fade-frame .page > :not(header):not(.topbar):not(.account-nav),
+html.fade-in.fade-frame .site-footer { animation: page-in .5s ease backwards; }

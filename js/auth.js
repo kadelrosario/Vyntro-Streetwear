@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const error = Object.values(values).some((v) => !v.trim()) ? "Please fill in every field." : check(values);
       if (error) { msg.textContent = error; return; }
       VyntroSession.login(values.username.trim());
-      location.href = "index.html";
+      vyntroGo("index.html");
     });
   };
   wire("login-form", () => "");
