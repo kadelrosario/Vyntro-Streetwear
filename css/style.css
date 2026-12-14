@@ -356,7 +356,8 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ---------- Shop page (Figma: "Shop page - login" / "Shop page - logout") ---------- */
-.shop-page { height: 2048px; }
+.shop-page { height: 1969px; }
+.shop-page .side-nav { top: 458px; }   /* level with the products, 56px under the black bar */
 
 .grid a {
   position: absolute;
@@ -368,7 +369,7 @@ body.modal-open { overflow: hidden; }
 
 .pager {
   position: absolute;
-  left: 0; top: 1933px;
+  left: 0; top: 1854px;
   width: 100%;
   height: 15px;
 }
