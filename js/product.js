@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (back && cat) back.href = `${back.getAttribute("href").split("?")[0]}?cat=${cat}`;
 
   // Phones: category dropdown opens the shop page on that category
-  const catSelect = document.querySelector(".cat-select select");
+  const catSelect = document.querySelector(".phone-menu select");
   catSelect.addEventListener("change", () => vyntroGo(`shop.html?cat=${catSelect.value}`));
   window.addEventListener("pageshow", () => { catSelect.value = ""; }); // also after the Back button
 

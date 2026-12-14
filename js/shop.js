@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tiles = [...grid.querySelectorAll("a")];
   const dots = [...document.querySelectorAll(".pager .dot")];
   const sideLinks = [...document.querySelectorAll(".side-nav a")];
-  const catSelect = document.querySelector(".cat-select select"); // phones: dropdown instead of the side menu
+  const catSelect = document.querySelector(".phone-menu select"); // phones: dropdown instead of the side menu
   let cat = catOf(location.href);
   let current = 0;
 

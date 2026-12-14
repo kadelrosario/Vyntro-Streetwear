@@ -6,10 +6,10 @@
   <title>Purchase History — VYNTRO</title>
   <link rel="preload" href="fonts/danfo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cutive-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=202612132054">
-  <link rel="stylesheet" href="css/style.css?v=202612132054">
-  <script src="js/session.js?v=202612132054" data-require-login></script>
-  <script src="js/page-fade.js?v=202612132054"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=202612132057">
+  <link rel="stylesheet" href="css/style.css?v=202612132057">
+  <script src="js/session.js?v=202612132057" data-require-login></script>
+  <script src="js/page-fade.js?v=202612132057"></script>
 </head>
 <body>
   <main class="page account-page">
@@ -22,6 +22,14 @@
       <a class="only-member" href="login.html" data-logout>Logout</a>
     </nav>
 
+    <!-- Phones: the account menu becomes this dropdown -->
+    <div class="dropdown phone-menu account-select">
+      <select aria-label="My account">
+        <option value="purchase-history.html" selected>Purchase History</option>
+        <option value="favorites.html">Favorites</option>
+        <option value="my-details.html">My Details</option>
+      </select>
+    </div>
     <nav class="account-nav" aria-label="My account">
       <a href="purchase-history.html" aria-current="page">Purchase History</a>
       <a href="favorites.html">Favorites</a>
@@ -114,7 +122,7 @@
       <a href="#" class="footer-top-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
     </div>
   </footer>
-  <script src="js/fade.js?v=202612132054"></script>
-  <script src="js/account.js?v=202612132054"></script>
+  <script src="js/fade.js?v=202612132057"></script>
+  <script src="js/account.js?v=202612132057"></script>
 </body>
 </html>

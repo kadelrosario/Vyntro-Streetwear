@@ -1,7 +1,13 @@
-// VYNTRO account pages: Purchase History page dots, My Details edit/save.
+// VYNTRO account pages: phone menu, Purchase History page dots, My Details edit/save.
 // (Favorites has its own script: js/favorites-page.js.)
 // My Details isn't saved to a server: changes only last until the page is reloaded.
 document.addEventListener("DOMContentLoaded", () => {
+  // Phones: account menu dropdown
+  const menu = document.querySelector(".account-select select");
+  const thisPage = menu.querySelector("[selected]").value;
+  menu.addEventListener("change", () => vyntroGo(menu.value));
+  window.addEventListener("pageshow", () => { menu.value = thisPage; }); // also after the Back button
+
   // Page dots (Purchase History)
   const pager = document.querySelector(".pager-flow:not(#fav-pager)");
   const dots = pager ? [...pager.querySelectorAll(".dot")] : [];
