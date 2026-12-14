@@ -6,9 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const pager = document.querySelector(".pager-flow:not(#fav-pager)");
   const dots = pager ? [...pager.querySelectorAll(".dot")] : [];
   let current = 0;
+  const orders = document.querySelector(".orders");
   const go = (i) => {
-    current = (i + dots.length) % dots.length;
+    const next = (i + dots.length) % dots.length;
+    if (next === current) return;
+    current = next;
     dots.forEach((d, n) => (n === current ? d.setAttribute("aria-current", "page") : d.removeAttribute("aria-current")));
+    vyntroFade(orders, () => {}); // fade the orders out and back in (js/fade.js)
   };
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
   pager?.querySelector(".prev")?.addEventListener("click", () => go(current - 1));

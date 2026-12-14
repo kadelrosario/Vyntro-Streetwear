@@ -997,3 +997,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .guide .panel { overflow-x: auto; }
   .guide table { min-width: 420px; font-size: 13px; }
 }
+
+/* Carousel page change: fade out 0.5s, swap, fade in 0.5s (js/fade.js) */
+.carousel-fade { transition: opacity .5s ease; }
+.carousel-fade.is-out { opacity: 0; }

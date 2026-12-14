@@ -46,8 +46,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const b = e.target.closest("[data-go]");
     if (!b) return;
     const pages = Math.ceil(VyntroFavorites.list().length / PER_PAGE);
-    page = (Number(b.dataset.go) + pages) % pages;
-    render();
+    const next = (Number(b.dataset.go) + pages) % pages;
+    if (next === page) return;
+    page = next;
+    // Highlight the new dot now; fade the favourites out, show the next page, fade in (js/fade.js)
+    pager.querySelectorAll(".dot").forEach((d, i) =>
+      i === page ? d.setAttribute("aria-current", "page") : d.removeAttribute("aria-current"));
+    vyntroFade(list, render);
   });
 
   render();

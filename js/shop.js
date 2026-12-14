@@ -26,14 +26,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // Pagination
   const dots = [...document.querySelectorAll(".pager .dot")];
   let current = 0;
+  const grid = document.querySelector(".grid");
   const go = (i) => {
-    current = (i + dots.length) % dots.length;
+    const next = (i + dots.length) % dots.length;
+    if (next === current) return;
+    current = next;
     dots.forEach((d, n) => {
       if (n === current) d.setAttribute("aria-current", "page");
       else d.removeAttribute("aria-current");
     });
-    setLinks(current);
-    window.scrollTo({ top: 433, behavior: "smooth" });
+    // Bring the top of the products into view, then fade to the next page (js/fade.js)
+    const top = tiles[0].getBoundingClientRect().top + scrollY - 40;
+    if (top < scrollY) window.scrollTo({ top, behavior: "smooth" });
+    vyntroFade(grid, () => setLinks(current));
   };
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
   document.querySelector(".chev.prev")?.addEventListener("click", () => go(current - 1));
