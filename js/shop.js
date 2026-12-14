@@ -44,9 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else d.removeAttribute("aria-current");
     });
     showArrows();
-    // Bring the top of the products into view, then fade to the next page (js/fade.js)
-    const top = tiles[0].getBoundingClientRect().top + scrollY - 40;
-    if (top < scrollY) window.scrollTo({ top, behavior: "smooth" });
+    // Fade to the next page in place (js/fade.js); the page doesn't scroll
     vyntroFade(grid, () => setLinks(current));
   };
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
