@@ -523,7 +523,7 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 .no-sizes .size-guide-btn { display: none; }
 .no-sizes .add-btn,
 .no-sizes .fav-btn,
-.no-sizes .accordion { transform: translateY(-57px); }
+.no-sizes .accordion { transform: translateY(-79px); }
 
 /* ---------- Account pages (Figma: Purchase History / Favorites / My Details) ---------- */
 .account-page { min-height: 1024px; height: auto; overflow: visible; padding-bottom: 90px; }
@@ -854,6 +854,8 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .no-sizes .add-btn,
   .no-sizes .fav-btn,
   .no-sizes .accordion { transform: none; }
+  .no-sizes .pd-sizes { display: none; }          /* no empty size row */
+  .no-sizes .pd-actions { margin-top: 24px; }
 
   /* ---- Cart + Checkout + Policies ---- */
   .content { padding: clamp(32px, 5vw, 70px) var(--pad) 96px; }
