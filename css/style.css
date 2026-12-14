@@ -542,6 +542,13 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 /* ---------- Account pages (Figma: Purchase History / Favorites / My Details) ---------- */
 .account-page { min-height: 1024px; height: auto; overflow: visible; padding-bottom: 90px; }
 .account-page .topbar { position: relative; top: 0; }
+.account-page [hidden] { display: none; }
+
+/* Favorites: fixed minimum height, and the footer stays at the bottom of taller screens,
+   however many products are saved */
+.footer-bottom-page { display: flex; flex-direction: column; min-height: 100vh; }
+.footer-bottom-page > .page { flex: 1 0 auto; }
+.footer-bottom-page > .site-footer { align-self: stretch; margin-left: 0; margin-right: 0; }
 
 .account-nav {
   position: absolute;
@@ -901,6 +908,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     grid-template-columns: calc(var(--pad) + 180px) minmax(0, 1fr);   /* margin + menu text (about 146px) + gap */
     align-items: start;
   }
+  .favorites-page { min-height: 820px; align-content: start; }
   .account-page > .topbar { grid-column: 1 / -1; }
   .account-nav { position: static; grid-column: 1; padding: 56px 0 0 var(--pad); }
   .account-page > :not(.topbar):not(.account-nav) { grid-column: 2; }
