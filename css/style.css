@@ -285,18 +285,31 @@ body.modal-open { overflow: hidden; }
   background: var(--ink);
 }
 
-.modal-tabs { display: flex; gap: 28px; }
-.modal-tabs button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--white);
+/* Size chart category dropdown, above the SIZE GUIDE title */
+.guide-select { position: relative; width: 220px; max-width: 100%; margin: 0 0 28px; }
+.guide-select select {
+  appearance: none;
+  width: 100%; height: 44px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: normal;
-  opacity: .55;
+  cursor: pointer;
 }
-.modal-tabs button[aria-selected="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
-.modal-tabs button:hover { opacity: 1; }
+.guide-select select:hover,
+.guide-select select:focus-visible { border-color: var(--crimson); outline: 1px solid var(--crimson); }
+.guide-select::after {              /* down arrow */
+  content: "";
+  position: absolute; right: 17px; top: 15px;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--crimson);
+  border-bottom: 2px solid var(--crimson);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
 
 .modal-close {
   position: absolute;
@@ -992,9 +1005,8 @@ html.full body { background: var(--crimson); min-height: 100vh; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 
   /* Size guide pop-up */
-  .modal-bar { height: auto; padding: 16px 52px 16px 16px; justify-content: flex-start; }
-  .modal-tabs { flex-wrap: wrap; gap: 8px 18px; }
-  .modal-tabs button { font-size: 14px; }
+  .modal-bar { height: 52px; }
+  .guide-select { width: 100%; margin-bottom: 22px; }
   .guide { padding: 22px 16px 28px; }
   .guide h2 { font-size: 26px; }
   .guide .panel { overflow-x: auto; }

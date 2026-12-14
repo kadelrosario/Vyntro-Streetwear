@@ -81,14 +81,13 @@ function buildModal() {
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-label", "Size guide");
 
-  const tabs = Object.entries(SIZE_GUIDE)
-    .map(([key, cat]) =>
-      `<button role="tab" id="tab-${key}" aria-controls="panel-${key}" aria-selected="false" data-tab="${key}">${cat.label}</button>`)
+  const options = Object.entries(SIZE_GUIDE)
+    .map(([key, cat]) => `<option value="${key}">${cat.label}</option>`)
     .join("");
 
   const panels = Object.entries(SIZE_GUIDE)
     .map(([key, cat]) => `
-      <section class="panel" role="tabpanel" id="panel-${key}" aria-labelledby="tab-${key}" hidden>
+      <section class="panel" id="panel-${key}" aria-label="${cat.label}" hidden>
         <h3>${cat.label}</h3>
         <p class="cat-desc">${cat.desc}</p>
         <table>
@@ -101,10 +100,12 @@ function buildModal() {
   modal.innerHTML = `
     <div class="modal-card">
       <div class="modal-bar">
-        <div class="modal-tabs" role="tablist">${tabs}</div>
         <button class="modal-close" type="button" aria-label="Close size guide"><img src="assets/close.png" alt=""></button>
       </div>
       <div class="guide">
+        <div class="guide-select">
+          <select aria-label="Size chart category">${options}</select>
+        </div>
         <h2>SIZE GUIDE</h2>
         <p class="intro">Find your perfect fit. Use the measurements below as a reference when choosing your size. All measurements are approximate.</p>
         ${panels}
@@ -115,10 +116,8 @@ function buildModal() {
   return modal;
 }
 
-function selectTab(modal, key) {
-  modal.querySelectorAll("[data-tab]").forEach((b) => {
-    b.setAttribute("aria-selected", String(b.dataset.tab === key));
-  });
+function selectCategory(modal, key) {
+  modal.querySelector(".guide-select select").value = key;
   modal.querySelectorAll(".panel").forEach((p) => {
     p.hidden = p.id !== `panel-${key}`;
   });
@@ -192,10 +191,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = buildModal();
   const opener = document.querySelector(".size-guide-btn");
   // Opens on the product's own category (e.g. Jackets) when it has one in the guide.
-  const defaultTab = SIZE_GUIDE[cat] ? cat : document.body.dataset.guide || "tops";
+  const defaultCategory = SIZE_GUIDE[cat] ? cat : document.body.dataset.guide || "tops";
 
   const open = () => {
-    selectTab(modal, defaultTab);
+    selectCategory(modal, defaultCategory);
     modal.hidden = false;
     modal.querySelector(".guide").scrollTop = 0;
     document.body.classList.add("modal-open");
@@ -210,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
   opener.addEventListener("click", open);
   modal.querySelector(".modal-close").addEventListener("click", close);
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); }); // click outside the card
-  modal.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => selectTab(modal, b.dataset.tab)));
+  modal.querySelector(".guide-select select").addEventListener("change", (e) => selectCategory(modal, e.target.value));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
 });
 
