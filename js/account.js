@@ -2,29 +2,19 @@
 // (Favorites has its own script: js/favorites-page.js.)
 // My Details isn't saved to a server: changes only last until the page is reloaded.
 document.addEventListener("DOMContentLoaded", () => {
-  // Page dots + chevrons (Purchase History)
+  // Page dots (Purchase History)
   const pager = document.querySelector(".pager-flow:not(#fav-pager)");
   const dots = pager ? [...pager.querySelectorAll(".dot")] : [];
   let current = 0;
-  // No "previous" on the first page, no "next" on the last page
-  const showArrows = () => {
-    const prev = pager?.querySelector(".prev"), next = pager?.querySelector(".next");
-    if (prev) prev.style.visibility = current === 0 ? "hidden" : "";
-    if (next) next.style.visibility = current === dots.length - 1 ? "hidden" : "";
-  };
-  showArrows();
   const orders = document.querySelector(".orders");
   const go = (i) => {
     const next = (i + dots.length) % dots.length;
     if (next === current) return;
     current = next;
     dots.forEach((d, n) => (n === current ? d.setAttribute("aria-current", "page") : d.removeAttribute("aria-current")));
-    showArrows();
     vyntroFade(orders, () => {}); // fade the orders out and back in (js/fade.js)
   };
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
-  pager?.querySelector(".prev")?.addEventListener("click", () => go(current - 1));
-  pager?.querySelector(".next")?.addEventListener("click", () => go(current + 1));
 
   // Receipts and refunds aren't connected yet
   document.querySelectorAll(".receipt, .refund").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));

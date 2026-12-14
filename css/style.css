@@ -368,16 +368,6 @@ body.modal-open { overflow: hidden; }
   background: var(--ink);
 }
 .pager .dot[aria-current="page"] { background: var(--crimson); }
-.pager .chev {
-  position: absolute;
-  top: -3px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1;
-}
 
 /* Product page: "Back to Shop page" link, bottom-left under the black menu bar */
 .back-link {
@@ -585,7 +575,6 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
   background: var(--ink);
 }
 .pager-flow .dot[aria-current="page"] { background: var(--crimson); }
-.pager-flow .chev { padding: 0 8px; border: 0; background: none; color: var(--ink); font-size: 20px; line-height: 1; }
 
 /* My Details: view and edit modes */
 .details {
@@ -841,9 +830,7 @@ html.full body { background: var(--crimson); min-height: 100vh; }
     display: flex; justify-content: center; align-items: center; gap: 11px;
     margin-top: 56px; padding-right: var(--pad);
   }
-  .pager .dot, .pager .chev { position: static; }
-  .pager .prev { order: -1; }
-  .pager .next { order: 1; }
+  .pager .dot { position: static; }
 
   .pd {
     grid-column: 2;
@@ -1003,30 +990,3 @@ html.full body { background: var(--crimson); min-height: 100vh; }
 .carousel-fade { transition: opacity .5s ease; }
 .carousel-fade.is-out { opacity: 0; }
 
-/* Carousel arrows: same small box on both sides, tight to the dots */
-.pager-flow .chev,
-.pager .chev {
-  width: 16px; height: 16px;
-  padding: 0;
-  display: inline-grid; place-items: center;
-  font-size: 18px; line-height: 1;
-}
-.pager .chev { top: 0; }
-.pager-flow { gap: 11px; }
-
-/* Carousel arrows drawn as CSS chevrons (the ‹ › characters sit low in the font),
-   so they're centred exactly on the dots. The buttons keep their aria-labels. */
-.pager .chev,
-.pager-flow .chev { font-size: 0; color: var(--ink); }
-.pager .chev::before,
-.pager-flow .chev::before {
-  content: "";
-  width: 7px; height: 7px;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-  transform: translateX(-2px) rotate(45deg);       /* › */
-}
-.pager .chev.prev::before,
-.pager-flow .chev.prev::before { transform: translateX(2px) rotate(-135deg); }   /* ‹ */
-.pager .chev:hover,
-.pager-flow .chev:hover { color: var(--crimson); }

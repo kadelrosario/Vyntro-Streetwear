@@ -1,4 +1,4 @@
-// VYNTRO shop page: selected category (?cat=…), page dots / chevrons.
+// VYNTRO shop page: selected category (?cat=…), page dots.
 document.addEventListener("DOMContentLoaded", () => {
   const cat = (new URLSearchParams(location.search).get("cat") || "all").toLowerCase();
 
@@ -26,14 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Pagination
   const dots = [...document.querySelectorAll(".pager .dot")];
   let current = 0;
-  const prevBtn = document.querySelector(".pager .chev.prev");
-  const nextBtn = document.querySelector(".pager .chev.next");
-  // No "previous" on the first page, no "next" on the last page
-  const showArrows = () => {
-    if (prevBtn) prevBtn.style.visibility = current === 0 ? "hidden" : "";
-    if (nextBtn) nextBtn.style.visibility = current === dots.length - 1 ? "hidden" : "";
-  };
-  showArrows();
   const grid = document.querySelector(".grid");
   const go = (i) => {
     const next = (i + dots.length) % dots.length;
@@ -43,11 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (n === current) d.setAttribute("aria-current", "page");
       else d.removeAttribute("aria-current");
     });
-    showArrows();
     // Fade to the next page in place (js/fade.js); the page doesn't scroll
     vyntroFade(grid, () => setLinks(current));
   };
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
-  document.querySelector(".chev.prev")?.addEventListener("click", () => go(current - 1));
-  document.querySelector(".chev.next")?.addEventListener("click", () => go(current + 1));
 });
