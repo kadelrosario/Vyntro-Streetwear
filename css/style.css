@@ -552,7 +552,7 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 
 .account-nav {
   position: absolute;
-  left: 36px; top: 525px;   /* 179px below the top of the black bar */
+  left: 36px; top: 462px;   /* 56px under the black bar */
   display: flex;
   flex-direction: column;
 }
@@ -565,7 +565,7 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
   grid-template-columns: repeat(3, 238px);
   column-gap: 140px;
   row-gap: 48px;
-  padding: 170px 0 0 268px;
+  padding: 56px 0 0 268px;
 }
 .order { font-size: 13px; }
 .order .date { margin: 0 0 4px; }
@@ -601,9 +601,9 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 .details {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 245px 0 0 182px;
+  padding: 56px 0 0 268px;
 }
-.details-col + .details-col { padding-left: 180px; }
+.details-col + .details-col { padding-left: 137px; }
 .details h2 { margin: 0 0 14px; font-size: 16px; font-weight: 400; color: var(--crimson); }
 .details .value { margin: 0 0 34px 24px; font-size: 14px; }
 .details .value.masked { letter-spacing: 3px; }
@@ -662,7 +662,7 @@ a.checkout-btn:hover { text-decoration: none; opacity: .92; }
 .auth-msg { min-height: 18px; margin: 10px 0 0; text-align: center; font-size: 13px; }
 
 /* Favorites: empty state */
-.fav-empty { margin: 0; padding: 170px 0 0 268px; font-size: 14px; }
+.fav-empty { margin: 0; padding: 60px 0 0 268px; font-size: 14px; }
 .fav-empty a { text-decoration: underline; }
 
 /* Login state (js/session.js sets <html class="logged-in">) */
